@@ -1,0 +1,277 @@
+/* ============================================================
+   CatchUp — WhatsApp Web injected UI styles
+   ============================================================ */
+
+/* ---------- Floating trigger button ---------- */
+#catchup-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #6366f1;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+#catchup-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.65);
+  background: #4f52e0;
+}
+
+#catchup-btn:active {
+  transform: translateY(0);
+}
+
+#catchup-btn.loading {
+  background: #4f52e0;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Spinner inside the button */
+.catchup-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: catchup-spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes catchup-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Backdrop overlay ---------- */
+#catchup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999998;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: catchup-fade-in 0.2s ease;
+}
+
+@keyframes catchup-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Result card ---------- */
+#catchup-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  margin: 16px;
+  background: #1a1a2e;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  animation: catchup-slide-up 0.25s ease;
+  scrollbar-width: thin;
+  scrollbar-color: #6366f1 transparent;
+}
+
+#catchup-card::-webkit-scrollbar {
+  width: 5px;
+}
+
+#catchup-card::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 10px;
+}
+
+@keyframes catchup-slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card header */
+.catchup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* Email subject line shown below header */
+.catchup-subject {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 14px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catchup-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.catchup-title-icon {
+  width: 32px;
+  height: 32px;
+  background: #6366f1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.catchup-close {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 50%;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1;
+}
+
+.catchup-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+/* Divider */
+.catchup-divider {
+  height: 1px;
+  background: rgba(99, 102, 241, 0.25);
+  margin-bottom: 20px;
+}
+
+/* Summary sections */
+.catchup-section {
+  margin-bottom: 18px;
+}
+
+.catchup-section:last-child {
+  margin-bottom: 0;
+}
+
+.catchup-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6366f1;
+  margin-bottom: 8px;
+}
+
+.catchup-section-label .section-icon {
+  font-size: 14px;
+}
+
+.catchup-section-body {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  padding-left: 4px;
+}
+
+.catchup-section-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.catchup-section-body li {
+  padding: 3px 0 3px 16px;
+  position: relative;
+}
+
+.catchup-section-body li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+/* One-liner highlight block */
+.catchup-oneliner {
+  background: rgba(99, 102, 241, 0.12);
+  border-left: 3px solid #6366f1;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+/* Error state */
+.catchup-error {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.catchup-error-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.catchup-error-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f87171;
+  margin-bottom: 6px;
+}
+
+.catchup-error-msg {
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+/* Footer meta */
+.catchup-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  color: #475569;
+  text-align: right;
+}
